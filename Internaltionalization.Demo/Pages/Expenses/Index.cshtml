@@ -1,0 +1,41 @@
+﻿@page
+using System;
+using Internationalization.Demo;
+using Internaltionalization.Demo.Models;
+@model Expenses.IndexModel
+
+<h1>Expenses</h1>
+
+@if (!Model.Expenses.Any())
+{
+    <p>No expenses added yet.</p>
+}
+else
+{
+    <table border="1" cellpadding="5">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Amount</th>
+                <th>Date</th>
+                <th>Category</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var expense in Model.Expenses)
+            {
+                <tr>
+                    <td>@expense.Title</td>
+                    <td>@expense.Amount</td>
+                    <td>@expense.Date.ToShortDateString()</td>
+                    <td>@expense.Category</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <p>
+        <strong>Total:</strong>
+        @Model.Total
+    </p>
+}
